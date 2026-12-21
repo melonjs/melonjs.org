@@ -85,7 +85,7 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
 
 <BaseLayout
     title="melonJS | A Modern & Fully Featured HTML5 Game Engine"
-    description="melonJS is a free, open-source 2D &amp; 3D HTML5 game engine for indie developers, since 2011: WebGPU, WebGL 2 or Canvas, Tiled &amp; glTF scenes, physics, ~250 KB minzipped."
+    description="melonJS is a free, open-source 2D &amp; 3D HTML5 game engine for indie developers, since 2011: WebGPU, WebGL 2 or Canvas, 25 stackable shader effects, HDR, GPU instancing, Tiled, LDtk &amp; glTF scenes, physics, a scene inspector and AI agent skills, ~370 KB minzipped."
 >
     <style>
         main {
@@ -164,10 +164,11 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
                     for indie developers, and one of the very first HTML5
                     game engines: first released in 2011, it has grown with
                     the web ever since. Perspective and orthogonal cameras,
-                    GPU-accelerated tilemaps, 3D meshes &amp; glTF scenes,
-                    post-processing and custom shaders, polygon-accurate
-                    physics. Runs on <strong>WebGPU</strong>, WebGL&nbsp;2 or
-                    Canvas2D with automatic fallback, in ~250&nbsp;KB
+                    GPU-accelerated tilemaps, 25 stackable shader effects and
+                    custom shaders, 3D meshes with automatic GPU instancing
+                    &amp; glTF scenes, polygon-accurate physics. Runs on
+                    <strong>WebGPU</strong>, WebGL&nbsp;2 or Canvas2D with
+                    automatic fallback, in ~370&nbsp;KB
                     minzipped of vanilla JS/TS, with no dependencies and no
                     toolchain lock-in.
                 </p>
@@ -181,7 +182,7 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
                     <a href="https://www.jsdelivr.com/package/npm/melonjs">
                         <img alt="jsDelivr hits" src={`https://img.shields.io/jsdelivr/npm/hm/melonjs?style=flat-square&color=6ba832&label=downloads`} height="20" />
                     </a>
-                    <a href="https://github.com/melonjs/melonJS/blob/master/LICENSE">
+                    <a href="https://github.com/melonjs/melonJS/blob/master/LICENSE.md">
                         <img alt="license MIT" src={`https://img.shields.io/badge/license-MIT-6ba832?style=flat-square`} height="20" />
                     </a>
                 </div>
@@ -239,7 +240,9 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
                     <p>
                         If you've used the HTML5 Canvas, you already know melonJS. The rendering API
                         (<code>save</code>, <code>restore</code>, <code>translate</code>, <code>rotate</code>, <code>setColor</code>, <code>fillRect</code>, ...)
-                        follows the same familiar patterns. No render graphs, no shader pipelines, no instruction sets to learn.
+                        follows the same familiar patterns, with no render graph or pipeline to set up before you can draw.
+                        When you want more, the 25 built-in stackable shader effects, or your own in GLSL or WGSL, go on
+                        any sprite, camera or mesh with <code>addPostEffect()</code>.
                     </p>
                 </div>
                 <div class="why-card">
@@ -299,19 +302,20 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
                     <h3>Rendering</h3>
                     <ul>
                         <li><strong>WebGPU</strong> &amp; <strong>WebGL&nbsp;2</strong> renderers across desktop and mobile, with automatic fallback to Canvas</li>
-                        <li><strong>GPU-accelerated tile rendering</strong> for orthogonal Tiled maps: one quad per layer, no per-tile loop</li>
-                        <li><strong>Shader effects</strong> on sprites, cameras and meshes: Flash, Outline, Glow, Bloom, Dissolve, CRT, Hologram, Shine, Vignette, Squish, Sway and more, chained with <code>addPostEffect()</code></li>
-                        <li>Your own <code>ShaderEffect</code> in GLSL and/or WGSL, and optional HDR rendering</li>
+                        <li><strong>GPU-accelerated tile rendering</strong> for orthogonal, isometric, staggered and hexagonal Tiled maps: one quad per layer, no per-tile loop</li>
+                        <li><strong>25 built-in shader effects</strong> on sprites, cameras and meshes, on WebGL&nbsp;2 and WebGPU: Bloom, Glow, Blur, Outline, Drop Shadow, Tone Mapping, Dissolve, Scanline for a CRT look, Hologram, Shine, Vignette, Squish, Sway, Gradient Map, Dither and more, stacked with <code>addPostEffect()</code></li>
+                        <li>Your own <code>ShaderEffect</code> in GLSL and/or WGSL, and optional HDR rendering with tone mapping</li>
                         <li>Particles, trails, tweens and video sprites</li>
                     </ul>
                 </div>
                 <div>
                     <h3>3D</h3>
                     <ul>
-                        <li>Optional <strong>perspective camera</strong> (<code>Camera3d</code>) with frustum culling and distance fog</li>
+                        <li>Optional <strong>perspective or orthographic camera</strong> (<code>Camera3d</code>) with frustum culling and distance fog</li>
                         <li><code>Sprite3d</code> billboards for 2.5D characters and props</li>
-                        <li><strong>3D meshes</strong> from OBJ/MTL or glTF, with normal maps, transparency, depth testing and GPU instancing (<code>InstancedMesh</code>)</li>
-                        <li><strong>glTF / GLB scenes</strong>, authored in <a href="https://www.blender.org">Blender</a> or any glTF tool, loaded with a single <code>level.load()</code>: meshes, materials, cameras, lights and node animation</li>
+                        <li><strong>3D meshes</strong> from OBJ/MTL or glTF, with normal maps, transparency, depth testing and toon shading</li>
+                        <li><strong><a href="https://melonjs.github.io/melonJS/examples/automatic-instancing/">Automatic instancing</a></strong>, on by default: meshes sharing a model and a material draw as one instanced draw call, alongside <code>InstancedMesh</code> and glTF <code>EXT_mesh_gpu_instancing</code></li>
+                        <li><strong>glTF / GLB scenes</strong>, authored in <a href="https://www.blender.org">Blender</a> or any glTF tool, loaded with a single <code>level.load()</code>: meshes, materials, cameras, lights, node animation and skinned characters</li>
                     </ul>
                 </div>
                 <div>
@@ -325,9 +329,9 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
                 <div>
                     <h3>Physics</h3>
                     <ul>
-                        <li>Polygon SAT collision, QuadTree/Octree broad-phase, 2D &amp; 3D raycasts</li>
+                        <li>Polygon SAT collision, a dynamic BVH broadphase in 2D and 3D, 2D &amp; 3D raycasts</li>
                         <li>Sensors, and bodies with several shapes</li>
-                        <li>Three official adapters, <a href="https://www.npmjs.com/package/@melonjs/matter-adapter">Matter</a>, <a href="https://www.npmjs.com/package/@melonjs/planck-adapter">Planck</a> and <a href="https://www.npmjs.com/package/@melonjs/rapier2d-adapter">Rapier</a>, switched while the game runs, with hinge, rope, weld and slider joints</li>
+                        <li>Four official adapters: <a href="https://www.npmjs.com/package/@melonjs/matter-adapter">Matter</a>, <a href="https://www.npmjs.com/package/@melonjs/planck-adapter">Planck</a> and <a href="https://www.npmjs.com/package/@melonjs/rapier2d-adapter">Rapier</a> in 2D, and <a href="https://www.npmjs.com/package/@melonjs/rapier3d-adapter">Rapier 3D</a> for <code>Camera3d</code> games, switched while the game runs, with hinge, rope, weld and slider joints</li>
                     </ul>
                 </div>
                 <div>
@@ -343,10 +347,12 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
                     <h3>Workflow</h3>
                     <ul>
                         <li>Full <a href="https://www.mapeditor.org">Tiled</a> integration, up to Tiled 1.12: any map format and orientation, animated tilesets, custom properties, parallax layers, native <code>.aseprite</code> tilesets</li>
+                        <li><a href="https://ldtk.io">LDtk</a> levels, loaded as the editor saves them, with the same <code>level.load()</code> as a Tiled map</li>
+                        <li><a href="https://www.npmjs.com/package/@melonjs/inspector-plugin">Inspector plugin</a>: press <code>I</code> to pause into a scene tree and properties view of the running game, 2D and 3D, with overlays and a profiler, and an MCP server for coding assistants</li>
                         <li><a href="https://www.npmjs.com/package/@melonjs/spine-plugin">Spine 4.3</a> runtime integration via the official plugin</li>
                         <li>Saved progress in <code>localStorage</code>, or in a platform's cloud save</li>
                         <li>State manager, asset loader &amp; plugin system</li>
-                        <li>~250&nbsp;KB <a href="https://bundlejs.com/?q=melonjs">minzipped</a>, zero dependencies</li>
+                        <li>~370&nbsp;KB <a href="https://bundlejs.com/?q=melonjs">minzipped</a>, zero dependencies</li>
                     </ul>
                 </div>
             </div>
@@ -363,7 +369,7 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
                     examples.map((example) => (
                         <li>
                             <a
-                                href={`https://melonjs.github.io/melonJS/examples/#/${example.path}`}
+                                href={`https://melonjs.github.io/melonJS/examples/${example.path}/`}
                             >
                                 <Image
                                     src={example.image}
@@ -475,7 +481,7 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
         <div class="ai-section">
             <h2 id="ai-skills">AI Skills</h2>
             <p>
-                melonJS ships 25 skills that teach a coding agent the engine's
+                melonJS ships 28 skills that teach a coding agent the engine's
                 conventions, and the mistakes that fail silently rather than
                 erroring: a custom <code>draw()</code> that ignores
                 <code>this.pos</code>, <code>isKinematic</code> blocking pointer
@@ -490,8 +496,8 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
                     <span class="terminal-title">~/my-game</span>
                 </div>
                 <pre class="terminal-body"><code><span class="sh">$</span> npx skills add https://github.com/melonjs/melonJS/tree/master/packages/melonjs/skills
-<span class="out">&#8226;  Found 25 skills</span>
-<span class="out">&#8226;  Installing all 25 skills</span>
+<span class="out">&#8226;  Found 28 skills</span>
+<span class="out">&#8226;  Installing all 28 skills</span>
 <span class="out">&#8226;  77 agents</span>
 <span class="out">&#8226;  Installing to: Claude Code</span>
 
@@ -510,7 +516,7 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
                     <h3><span class="platform-icon"><img src="/img/agents/claude.svg" alt="" width="24" height="24" /></span>Claude Code</h3>
                     <p>
                         Takes them as a plugin instead, registering the same
-                        guidance as 25 routed skills.
+                        guidance as 28 routed skills.
                     </p>
                     <pre class="code-block wrap"><code>/plugin marketplace add melonjs/melonJS</code></pre>
                 </div>
@@ -540,6 +546,18 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
                 physics, tilemaps, sprites, 3D scenes, lighting, shaders, audio,
                 input, UI, performance and the rest, so your agent reads the one
                 or two that matter rather than everything.
+            </p>
+            <p>
+                To let your agent look at the game itself while it runs, the
+                <a
+                    href="https://github.com/melonjs/melonJS/tree/master/packages/inspector-plugin#for-a-coding-assistant-the-mcp-server"
+                    >inspector plugin</a
+                > comes with an MCP server: it opens the game in a browser and
+                gives the agent the scene tree, values frame after frame,
+                collisions, exact pixels, screenshots and the console. For
+                anything the skills do not cover, the whole API is indexed for
+                agents at
+                <a href="https://melonjs.github.io/melonJS/llms.txt">llms.txt</a>.
             </p>
         </div>
 
