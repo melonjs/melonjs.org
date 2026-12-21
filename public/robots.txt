@@ -1,3 +1,5 @@
 User-agent: *
 Disallow:
 Sitemap: https://melonjs.org/sitemap-index.xml
+Sitemap: https://melonjs.github.io/melonJS/sitemap.xml
+Sitemap: https://melonjs.github.io/melonJS/examples/sitemap.xml
