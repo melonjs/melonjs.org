@@ -1,0 +1,79 @@
+---
+layout: ../layouts/MDLayout.astro
+title: 'Publish HTML5 Games on YouTube Playables, Snapchat, Poki and More | melonJS'
+description: 'Make one HTML5 game with melonJS, a free and open-source game engine, and publish it on YouTube Playables, Snapchat, Poki, CrazyGames, Facebook Instant Games, WeChat, iOS and Android.'
+---
+
+# Publish your HTML5 game anywhere
+
+melonJS is a free, open-source HTML5 game engine for 2D and 3D games. A melonJS game is a web page, so the same game can go on your own site, inside the YouTube, Snapchat, Facebook and WeChat apps, on game portals such as Poki and CrazyGames, and in the app stores.
+
+Each platform has its own rules for pausing, saving and sound. melonJS hands these over to the platform with the same few calls everywhere (`save.createCloudStorage()`, `device.setFocusEvents()`, `audio.muteAll()`), so little of your game changes from one to the next.
+
+| Platform                                          | Where players find the game                      | Size limit                                         |
+| ------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------- |
+| [YouTube Playables](#youtube-playables)           | the YouTube app and youtube.com                  | 30 MB before the game can be played, 250 MB in all |
+| [Snapchat](#snapchat)                             | the Snapchat app                                 | 8 MB                                               |
+| [Poki](#poki)                                     | poki.com                                         | 8 MB recommended                                   |
+| [CrazyGames](#crazygames)                         | crazygames.com and its app                       | 50 MB before the game can be played, 250 MB in all |
+| [Facebook Instant Games](#facebook-instant-games) | the Facebook app, facebook.com/gaming, Messenger | 400 MB                                             |
+| [WeChat Mini Games](#wechat-mini-games)           | the WeChat app                                   | 4 MB to start, 30 MB in all                        |
+| [iOS and Android](#ios-and-android)               | the App Store and Google Play                    | the stores' own                                    |
+
+melonJS itself takes about 385 KB of that, compressed.
+
+## YouTube Playables
+
+[YouTube Playables](https://developers.google.com/youtube/gaming/playables) are games played inside the YouTube app and website, and Google lists melonJS among the engines that can make them. melonJS keeps the player's progress in YouTube's cloud save, pauses only when YouTube says so, and follows YouTube's mute.
+
+[How to make a YouTube Playable with melonJS](https://github.com/melonjs/melonJS/wiki/YouTube-Playables)
+
+## Snapchat
+
+Snapchat plays web games in its app as [Web Lenses](https://developers.snap.com/web-lenses/), which are in beta. The game is one zip that never uses the network, with leaderboards, vibration and saves from Snapchat. A small melonJS game takes less than 400 KB of the 8 MB, and sound effects made in code with `audio.tone()` and `audio.noise()` take none. The guide was checked in a browser under Snapchat's rules, not yet inside Snapchat.
+
+[How to make a Snapchat game with melonJS](https://github.com/melonjs/melonJS/wiki/Snapchat)
+
+## Poki
+
+[Poki](https://poki.com) is a site of hand-picked browser games, on desktop and mobile. The guide covers its SDK with melonJS: when play starts and stops, ads that pause and mute the game, and rewarded ads.
+
+[How to publish a melonJS game on Poki](https://github.com/melonjs/melonJS/wiki/Poki)
+
+## CrazyGames
+
+[CrazyGames](https://www.crazygames.com) is a site of browser games, with an app of its own. melonJS saves straight into CrazyGames' own storage, so players keep their progress.
+
+[How to publish a melonJS game on CrazyGames](https://github.com/melonjs/melonJS/wiki/CrazyGames)
+
+## Facebook Instant Games
+
+Instant Games run inside the Facebook app, on facebook.com/gaming and from Messenger. The guide goes from the app's creation to the upload, with saves in Facebook's cloud.
+
+[How to make a Facebook Instant Game with melonJS](https://github.com/melonjs/melonJS/wiki/Facebook-Instant-Games)
+
+## WeChat Mini Games
+
+[WeChat Mini Games](https://developers.weixin.qq.com/minigame/dev/guide/?lang=en) (微信小游戏) run inside WeChat with no browser around them: WeChat's adapter stands in for the web page, and melonJS runs on top of it. The guide was checked against that adapter, not yet inside WeChat: tell us how yours goes.
+
+[How to make a WeChat Mini Game with melonJS](https://github.com/melonjs/melonJS/wiki/WeChat-Mini-Games)
+
+## iOS and Android
+
+[Capacitor](https://capacitorjs.com) turns a web game into a native app for the App Store and Google Play. The official [melonJS plugin](https://www.npmjs.com/package/@melonjs/capacitor-plugin) pauses the game with the app and handles Android's back button.
+
+[How to publish a melonJS game on iOS and Android](https://github.com/melonjs/melonJS/wiki/Capacitor)
+
+## The web, the desktop and the Switch
+
+- **Your own site, itch.io, or any host that serves a web page**: upload the build, there is nothing to change.
+- **Windows, macOS and Linux**: a game made with `npm create melonjs@latest` can also be built as a desktop app, with Electron.
+- **Nintendo Switch homebrew**, through [nx.js](https://github.com/melonjs/melonJS/wiki/Nintendo-Switch) (experimental).
+
+## Start a game
+
+```sh
+npm create melonjs@latest
+```
+
+One command makes a 2D or a 3D game, ready to run. The [tutorial](/tutorial/) builds a platformer step by step, and the [examples](https://melonjs.github.io/melonJS/examples/) all run in the browser, with their source. For what every platform has in common, see [Platforms](https://github.com/melonjs/melonJS/wiki/Platforms) in the wiki.

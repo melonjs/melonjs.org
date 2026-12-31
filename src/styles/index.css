@@ -107,6 +107,25 @@ main {
         }
     }
 
+    & .display.tools {
+        @media (min-width: 1080px) {
+            grid-template-columns: repeat(5, 1fr);
+        }
+    }
+
+    & .display.tools a {
+        flex-direction: column;
+        gap: 0.7rem;
+        color: #202020;
+        font-size: 0.9rem;
+        text-align: center;
+        text-decoration: none;
+
+        & img {
+            height: 72px;
+        }
+    }
+
     & .row {
         display: flex;
         justify-content: space-between;
@@ -155,6 +174,32 @@ main {
         border-radius: 12px;
         overflow: hidden;
         background: var(--code-surface);
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    & .code-block.cli-command {
+        box-sizing: border-box;
+        max-width: 732px;
+        margin-inline: 0;
+    }
+
+    & .cli {
+        display: block;
+        margin-bottom: 1.5rem;
+
+        & + p {
+            margin-bottom: 1.5rem;
+        }
+    }
+
+    & .cli img {
+        display: block;
+        width: 100%;
+        max-width: 732px;
+        height: auto;
+        margin: 1.5rem 0;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
         box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
     }
 
@@ -532,7 +577,7 @@ main {
         }
 
         @media (min-width: 1080px) {
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
         }
 
         & .why-card {
@@ -652,7 +697,7 @@ main {
             display: block;
             width: 100%;
             height: auto;
-            aspect-ratio: 16 / 10;
+            aspect-ratio: 16 / 9;
             object-fit: cover;
         }
 

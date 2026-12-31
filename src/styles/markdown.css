@@ -14,6 +14,42 @@ main.md {
         margin-inline: 0;
     }
 
+    & table {
+        width: 100%;
+        max-width: 860px;
+        margin: 1.75rem 0;
+        border-collapse: collapse;
+        font-size: 0.95em;
+        line-height: 1.5;
+    }
+
+    & th,
+    & td {
+        padding: 0.7rem 1rem 0.7rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        text-align: left;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+    }
+
+    & th {
+        color: var(--light-green);
+        font-family: 'Comfortaa', sans-serif;
+    }
+
+    @media (max-width: 640px) {
+        & table {
+            table-layout: fixed;
+            font-size: 0.85em;
+        }
+
+        & th,
+        & td {
+            padding-right: 0.6rem;
+            overflow-wrap: break-word;
+        }
+    }
+
     & h1,
     & h2,
     & h3,

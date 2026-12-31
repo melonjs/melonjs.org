@@ -1,3 +1,7 @@
+# Baidu's search engine is welcome (WeChat developers search there)
+User-agent: Baiduspider
+Allow: /
+
 User-agent: *
 Disallow:
 Sitemap: https://melonjs.org/sitemap-index.xml

@@ -12,24 +12,24 @@ import exPlatformer from '../assets/examples/platformer.webp'
 import exDungeon from '../assets/examples/isometric-dungeon.webp'
 import exRabbit from '../assets/examples/jungle-rabbit.webp'
 import exEarth from '../assets/examples/earth-defender.webp'
-import exAquarium from '../assets/examples/aquarium.webp'
-import exPool from '../assets/examples/pool-matter.webp'
+import exRaptor from '../assets/examples/raptor-rush.webp'
+import exRacers from '../assets/examples/pocket-racers.webp'
 
-// See It in Action: a few examples across 2D, 3D, shaders and physics
+// See It in Action: our six best games, in 2D and in 3D
 const examples = [
     {
-        path: 'platformer',
-        title: 'Platformer',
-        image: exPlatformer,
-        tags: ['2D', 'Tiled', 'Physics'],
-        text: 'A side-scroller with tile collisions, enemies, particles, shaders and a minimap.',
+        path: 'raptor-rush',
+        title: 'Raptor Rush',
+        image: exRaptor,
+        tags: ['3D', 'Spine', 'glTF'],
+        text: 'Ride a raptor through a 3D jungle in one button: Spine characters among instanced plants.',
     },
     {
-        path: 'isometric-dungeon',
-        title: 'Isometric Dungeon',
-        image: exDungeon,
-        tags: ['2D', 'Tiled', 'Lighting'],
-        text: 'A big isometric dungeon: depth-sorted walls, flickering torches, chests and doors.',
+        path: 'pocket-racers',
+        title: 'Pocket Racers',
+        image: exRacers,
+        tags: ['2D', 'Physics', 'Tiled'],
+        text: 'A 2D racing game that looks 3D, without a single 3D model: stacked sprites and a camera that leans back.',
     },
     {
         path: 'jungle-rabbit',
@@ -46,18 +46,18 @@ const examples = [
         text: 'Hold the dome, shoot the rocks: shield shaders, spatial audio and HDR bloom.',
     },
     {
-        path: 'aquarium',
-        title: 'Aquarium',
-        image: exAquarium,
-        tags: ['2D', 'Shaders'],
-        text: 'Fish rippled through the live scene by a screen-space refraction shader.',
+        path: 'isometric-dungeon',
+        title: 'Isometric Dungeon',
+        image: exDungeon,
+        tags: ['2D', 'Tiled', 'Lighting'],
+        text: 'A big isometric dungeon: depth-sorted walls, flickering torches, chests and doors.',
     },
     {
-        path: 'pool-matter',
-        title: 'Pool',
-        image: exPool,
-        tags: ['Physics', 'Matter'],
-        text: 'Eight-ball pool on the Matter physics adapter: drag to aim, release to strike.',
+        path: 'platformer',
+        title: 'Platformer',
+        image: exPlatformer,
+        tags: ['2D', 'Tiled', 'Physics'],
+        text: 'A side-scroller with tile collisions, enemies, particles, shaders and a minimap.',
     },
 ]
 
@@ -85,7 +85,7 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
 
 <BaseLayout
     title="melonJS | A Modern & Fully Featured HTML5 Game Engine"
-    description="melonJS is a free, open-source 2D &amp; 3D HTML5 game engine for indie developers, since 2011: WebGPU, WebGL 2 or Canvas, 25 stackable shader effects, HDR, GPU instancing, Tiled, LDtk &amp; glTF scenes, physics, a scene inspector and AI agent skills, ~370 KB minzipped."
+    description="Free, open-source 2D &amp; 3D HTML5 game engine in JavaScript and TypeScript. Make games for the web, YouTube Playables, Snapchat, Poki, CrazyGames, iOS and Android, on WebGPU, WebGL 2 or Canvas."
 >
     <style>
         main {
@@ -168,7 +168,7 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
                     custom shaders, 3D meshes with automatic GPU instancing
                     &amp; glTF scenes, polygon-accurate physics. Runs on
                     <strong>WebGPU</strong>, WebGL&nbsp;2 or Canvas2D with
-                    automatic fallback, in ~370&nbsp;KB
+                    automatic fallback, in ~385&nbsp;KB
                     minzipped of vanilla JS/TS, with no dependencies and no
                     toolchain lock-in.
                 </p>
@@ -305,7 +305,8 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
                         <li><strong>GPU-accelerated tile rendering</strong> for orthogonal, isometric, staggered and hexagonal Tiled maps: one quad per layer, no per-tile loop</li>
                         <li><strong>25 built-in shader effects</strong> on sprites, cameras and meshes, on WebGL&nbsp;2 and WebGPU: Bloom, Glow, Blur, Outline, Drop Shadow, Tone Mapping, Dissolve, Scanline for a CRT look, Hologram, Shine, Vignette, Squish, Sway, Gradient Map, Dither and more, stacked with <code>addPostEffect()</code></li>
                         <li>Your own <code>ShaderEffect</code> in GLSL and/or WGSL, and optional HDR rendering with tone mapping</li>
-                        <li>Particles, trails, tweens and video sprites</li>
+                        <li>Shaders compiled behind the loading screen, so a game does not stutter the first time an effect shows</li>
+                        <li>Particles, plain or textured trails, tweens and video sprites</li>
                     </ul>
                 </div>
                 <div>
@@ -315,7 +316,7 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
                         <li><code>Sprite3d</code> billboards for 2.5D characters and props</li>
                         <li><strong>3D meshes</strong> from OBJ/MTL or glTF, with normal maps, transparency, depth testing and toon shading</li>
                         <li><strong><a href="https://melonjs.github.io/melonJS/examples/automatic-instancing/">Automatic instancing</a></strong>, on by default: meshes sharing a model and a material draw as one instanced draw call, alongside <code>InstancedMesh</code> and glTF <code>EXT_mesh_gpu_instancing</code></li>
-                        <li><strong>glTF / GLB scenes</strong>, authored in <a href="https://www.blender.org">Blender</a> or any glTF tool, loaded with a single <code>level.load()</code>: meshes, materials, cameras, lights, node animation and skinned characters</li>
+                        <li><strong>glTF / GLB scenes</strong>, authored in <a href="https://www.blender.org">Blender</a> or any glTF tool, loaded with a single <code>level.load()</code>: meshes, materials, cameras, lights, node animation and skinned characters, and compressed files (Draco, meshopt, KTX2) with a <a href="https://www.npmjs.com/package/@melonjs/gltf-compression-plugin">plugin</a></li>
                     </ul>
                 </div>
                 <div>
@@ -324,6 +325,7 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
                         <li><code>Light2d</code> with normal-map sprite shading</li>
                         <li><code>Light3d</code> directional, point, spot &amp; ambient lights (up to 32), with ground shadows on by default</li>
                         <li>Multiple cameras (split-screen, minimaps), camera follow, shake and fade, and screen transitions</li>
+                        <li>A 2D camera that turns and leans back, and pictures that stand up with sides and a shadow: <a href="https://melonjs.github.io/melonJS/examples/pocket-racers/">3D looks from flat art</a></li>
                     </ul>
                 </div>
                 <div>
@@ -331,28 +333,30 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
                     <ul>
                         <li>Polygon SAT collision, a dynamic BVH broadphase in 2D and 3D, 2D &amp; 3D raycasts</li>
                         <li>Sensors, and bodies with several shapes</li>
-                        <li>Four official adapters: <a href="https://www.npmjs.com/package/@melonjs/matter-adapter">Matter</a>, <a href="https://www.npmjs.com/package/@melonjs/planck-adapter">Planck</a> and <a href="https://www.npmjs.com/package/@melonjs/rapier2d-adapter">Rapier</a> in 2D, and <a href="https://www.npmjs.com/package/@melonjs/rapier3d-adapter">Rapier 3D</a> for <code>Camera3d</code> games, switched while the game runs, with hinge, rope, weld and slider joints</li>
+                        <li>Four official adapters: <a href="https://www.npmjs.com/package/@melonjs/matter-adapter">Matter</a>, <a href="https://www.npmjs.com/package/@melonjs/planck-adapter">Planck</a> and <a href="https://www.npmjs.com/package/@melonjs/rapier2d-adapter">Rapier</a> in 2D, and <a href="https://www.npmjs.com/package/@melonjs/rapier3d-adapter">Rapier 3D</a> for <code>Camera3d</code> games, switched while the game runs</li>
+<li>Hinge, rope, weld and slider joints on Planck and Rapier, and vehicles on Rapier 3D</li>
                     </ul>
                 </div>
                 <div>
                     <h3>Audio, Input &amp; UI</h3>
                     <ul>
-                        <li>Web Audio with 3D spatial sound, stereo panning, audio sprites and procedural SFX</li>
+                        <li>Web Audio with 3D spatial sound, stereo panning, audio sprites, and sound effects generated in code, with no file to load</li>
                         <li>Mouse, touch, keyboard, gamepad &amp; accelerometer, and on-screen touch controls that play as a gamepad (<a href="https://www.npmjs.com/package/@melonjs/gamepad-plugin">gamepad plugin</a>)</li>
-                        <li>UI toolkit: buttons, scrolling panels, checkboxes, sliders, progress bars and drag-and-drop, all navigable with the keyboard or a gamepad</li>
-                        <li>System &amp; bitmap text with typewriter and per-glyph effects</li>
+                        <li>UI toolkit: buttons, checkboxes, sliders and scrolling panels, used with a pointer, the keyboard or a gamepad, plus progress bars and drag-and-drop</li>
+                        <li>System &amp; bitmap text with gradients, outlines, typewriter and per-glyph effects</li>
                     </ul>
                 </div>
                 <div>
                     <h3>Workflow</h3>
                     <ul>
-                        <li>Full <a href="https://www.mapeditor.org">Tiled</a> integration, up to Tiled 1.12: any map format and orientation, animated tilesets, custom properties, parallax layers, native <code>.aseprite</code> tilesets</li>
+                        <li>Full <a href="https://www.mapeditor.org">Tiled</a> integration, up to Tiled 1.12: any map format and orientation, animated tilesets, custom properties, parallax layers, native <code>.aseprite</code> tilesets, and <a href="https://www.npmjs.com/package/@melonjs/pathfinding-plugin">pathfinding</a></li>
                         <li><a href="https://ldtk.io">LDtk</a> levels, loaded as the editor saves them, with the same <code>level.load()</code> as a Tiled map</li>
-                        <li><a href="https://www.npmjs.com/package/@melonjs/inspector-plugin">Inspector plugin</a>: press <code>I</code> to pause into a scene tree and properties view of the running game, 2D and 3D, with overlays and a profiler, and an MCP server for coding assistants</li>
-                        <li><a href="https://www.npmjs.com/package/@melonjs/spine-plugin">Spine 4.3</a> runtime integration via the official plugin</li>
+                        <li><a href="https://www.npmjs.com/package/@melonjs/inspector-plugin">Inspector plugin</a>: press <code>I</code> for the scene tree, the properties, overlays and a profiler of the running game, in 2D and 3D, paused, playing or one frame at a time</li>
+                        <li><a href="https://www.npmjs.com/package/@melonjs/spine-plugin">Spine 4.3</a> characters, in 2D and in 3D scenes, with the official plugin</li>
                         <li>Saved progress in <code>localStorage</code>, or in a platform's cloud save</li>
                         <li>State manager, asset loader &amp; plugin system</li>
-                        <li>~370&nbsp;KB <a href="https://bundlejs.com/?q=melonjs">minzipped</a>, zero dependencies</li>
+<li>New games, web or desktop, from <code>npm create melonjs@latest</code>, and MCP servers for coding assistants</li>
+                        <li>~385&nbsp;KB <a href="https://bundlejs.com/?q=melonjs">minzipped</a>, zero dependencies</li>
                     </ul>
                 </div>
             </div>
@@ -361,8 +365,8 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
         <div>
             <h2 id="see-it-in-action">See It in Action</h2>
             <p>
-                Every example runs in your browser, with its source one click
-                away.
+                Six games made with melonJS, to play right here in your browser.
+                The source of each is one click away.
             </p>
             <ul class="examples-grid">
                 {
@@ -403,20 +407,30 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
 
         <div>
             <h2 id="get-started">Get Started in Seconds</h2>
-            <p>Scaffold a new project with a single command:</p>
-            <div class="terminal" data-typing="40">
-                <div class="terminal-bar">
-                    <span class="terminal-dots" aria-hidden="true"
-                        ><i></i><i></i><i></i></span
-                    >
-                    <span class="terminal-title">~</span>
-                </div>
-                <pre class="terminal-body"><code><span class="sh">$</span> npm create melonjs@latest my-game
-<span class="out"><span class="ok">Done!</span> Created my-game.</span>
-<span class="sh">$</span> cd my-game
-<span class="sh">$</span> npm install
-<span class="sh">$</span> npm run dev</code></pre>
-            </div>
+            <p>
+                One command and four questions make a new game, in 2D or in 3D,
+                ready to run:
+            </p>
+            <pre class="code-block cli-command"><code>npm create melonjs@latest</code></pre>
+            <picture class="cli">
+                <source
+                    srcset="/img/create-melonjs.webp"
+                    media="(prefers-reduced-motion: reduce)"
+                />
+                <img
+                    src="/img/create-melonjs.gif"
+                    alt="create-melonjs in a terminal: the melonJS logo, four questions (the name, 2D or 3D, install the dependencies, create a git repository), and a new game ready to run"
+                    width="732"
+                    height="646"
+                    loading="lazy"
+                />
+            </picture>
+            <p>
+                The game comes with TypeScript, Vite and the inspector, and can
+                be built for the desktop with Electron. Later,
+                <code>npm create melonjs@latest add</code> adds a plugin to it:
+                physics, Spine, touch controls and more.
+            </p>
             <p>Or use the API directly for a quick Hello World:</p>
             <pre class="code-block"><code set:html={helloCode} /></pre>
         </div>
@@ -424,11 +438,7 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
         <div class="platforms-section">
             <h2 id="platforms">Publish Anywhere</h2>
             <p>
-                A melonJS game runs anywhere a browser does, and further: in
-                game portals, in native apps, and in runtimes with no web page
-                at all. The wiki has a guide for each, and melonJS hands
-                pausing, saving and sound over to the platform the same way on
-                every one of them.
+                Make one HTML5 game, and publish it on YouTube Playables, Snapchat, Poki, CrazyGames, Facebook, WeChat, iOS, Android and the web. melonJS hands pausing, saving and sound over to each platform the same way, and the wiki has a guide for every one of them.
             </p>
             <div class="why-cards platforms">
                 <div class="why-card">
@@ -440,6 +450,11 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
                     <div class="why-card-accent"></div>
                     <h3><span class="platform-icon"><img src="/img/platforms/youtube.svg" alt="" width="24" height="24" /></span><a href="https://github.com/melonjs/melonJS/wiki/YouTube-Playables">YouTube Playables</a></h3>
                     <p>Games in the YouTube app and on youtube.com, with cloud saves.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-card-accent"></div>
+                    <h3><span class="platform-icon app"><img src="/img/platforms/snapchat.svg" alt="" width="40" height="40" /></span><a href="https://github.com/melonjs/melonJS/wiki/Snapchat">Snapchat</a></h3>
+                    <p>Games inside the Snapchat app, as Web Lenses, with leaderboards and saves (beta).</p>
                 </div>
                 <div class="why-card">
                     <div class="why-card-accent"></div>
@@ -473,8 +488,7 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
                 </div>
             </div>
             <p>
-                See <a href="https://github.com/melonjs/melonJS/wiki/Platforms">Platforms</a> in the wiki to
-                get started.
+                See <a href="/platforms/">what each platform asks for</a>, side by side, to choose where to start.
             </p>
         </div>
 
@@ -554,8 +568,10 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
                     >inspector plugin</a
                 > comes with an MCP server: it opens the game in a browser and
                 gives the agent the scene tree, values frame after frame,
-                collisions, exact pixels, screenshots and the console. For
-                anything the skills do not cover, the whole API is indexed for
+                collisions, exact pixels, screenshots and the console.
+                <code>create-melonjs</code> has one too, which creates a game,
+                adds plugins, checks the code for common mistakes and runs the
+                result. For anything the skills do not cover, the whole API is indexed for
                 agents at
                 <a href="https://melonjs.github.io/melonJS/llms.txt">llms.txt</a>.
             </p>
@@ -594,103 +610,8 @@ app.world.addChild(<span class="kw">new</span> Text(<span class="num">609</span>
 
         <div>
             <h2 id="third-party">Third-Party Tools</h2>
-            <p>melonJS works natively with these third-party tools:</p>
-            <ul class="display">
-                <li>
-                    <a href="https://www.mapeditor.org">
-                        <img
-                            alt="Tiled map editor"
-                            src="/img/icons/tiled.png"
-                        />
-                    </a>
-                </li>
-                <li>
-                    <a href="https://ldtk.io">
-                        <img alt="LDtk" src="/img/icons/ldtk.png" />
-                    </a>
-                </li>
-                <li>
-                    <a href="https://www.spritefusion.com">
-                        <img alt="Sprite Fusion" src="/img/icons/spritefusion.png" />
-                    </a>
-                </li>
-                <li>
-                    <a href="https://www.blender.org">
-                        <img alt="Blender" src="/img/icons/blender.png" />
-                    </a>
-                </li>
-                <li>
-                    <a href="https://www.codeandweb.com/texturepacker">
-                        <img
-                            alt="TexturePacker"
-                            src="https://github.com/melonjs/melonJS/raw/master/media/icons/texturepacker.svg"
-                        />
-                    </a>
-                </li>
-                <li>
-                    <a href="https://www.codeandweb.com/spriteilluminator">
-                        <img
-                            alt="SpriteIlluminator"
-                            src="https://github.com/melonjs/melonJS/raw/master/media/icons/spriteilluminator.svg"
-                        />
-                    </a>
-                </li>
-                <li>
-                    <a href="https://github.com/odrick/free-tex-packer">
-                        <img
-                            alt="Free Texture packer"
-                            src="https://user-images.githubusercontent.com/4033090/136762061-1d3a0dfe-dbe0-4d3d-808d-47a49ecf5309.png"
-                        />
-                    </a>
-                </li>
-                <li>
-                    <a href="https://spritesheet.dev">
-                        <img
-                            alt="SpriteSheet.dev"
-                            src="/img/icons/spritesheetdev.svg"
-                        />
-                    </a>
-                </li>
-                <li>
-                    <a href="https://www.codeandweb.com/physicseditor">
-                        <img
-                            alt="Physics Editor"
-                            src="https://github.com/melonjs/melonJS/raw/master/media/icons/physicseditor.svg"
-                        />
-                    </a>
-                </li>
-                <li>
-                    <a href="https://renderhjs.net/shoebox/">
-                        <img
-                            alt="Shoebox"
-                            src="https://user-images.githubusercontent.com/4033090/136762705-92027d94-d87c-4a95-b051-26647410248d.png"
-                        />
-                    </a>
-                </li>
-                <li>
-                    <a href="https://cordova.apache.org">
-                        <img
-                            alt="Cordova"
-                            src="https://user-images.githubusercontent.com/4033090/136763147-6d157ce6-6921-437e-bb8f-0287b86109da.png"
-                        />
-                    </a>
-                </li>
-                <li>
-                    <a href="https://capacitorjs.com">
-                        <img alt="Capacitor" src="https://github.com/melonjs/melonJS/raw/master/media/icons/capacitor.svg">
-                    </a>
-                </li>
-                <li>
-                    <a href="http://esotericsoftware.com/">
-                        <img alt="Spine" src="https://user-images.githubusercontent.com/4033090/261166742-7a8d81b8-bc80-47bd-80dc-d9a054c78c96.png">
-                    </a>
-                </li>
-                <li>
-                    <a href="https://www.aseprite.org/">
-                        <img alt="aseprite" src="https://github.com/melonjs/melonJS/assets/4033090/65d19fef-2eba-461a-b925-cc2ad3bb270c">
-                    </a>
-                </li>
-            </ul>
+            <p>Maps, models, sprites and apps made with these tools work with melonJS, built in or through an official plugin:</p>
+<ul class="display tools"><li><a href="https://www.mapeditor.org"><img alt="" src="/img/icons/tiled.png" loading="lazy" /><span>Tiled</span></a></li><li><a href="https://ldtk.io"><img alt="" src="/img/icons/ldtk.png" loading="lazy" /><span>LDtk</span></a></li><li><a href="https://www.spritefusion.com"><img alt="" src="/img/icons/spritefusion.png" loading="lazy" /><span>Sprite Fusion</span></a></li><li><a href="https://www.blender.org"><img alt="" src="/img/icons/blender.png" loading="lazy" /><span>Blender</span></a></li><li><a href="https://www.aseprite.org"><img alt="" src="https://github.com/melonjs/melonJS/assets/4033090/65d19fef-2eba-461a-b925-cc2ad3bb270c" loading="lazy" /><span>Aseprite</span></a></li><li><a href="https://esotericsoftware.com"><img alt="" src="https://user-images.githubusercontent.com/4033090/261166742-7a8d81b8-bc80-47bd-80dc-d9a054c78c96.png" loading="lazy" /><span>Spine</span></a></li><li><a href="https://www.codeandweb.com/texturepacker"><img alt="" src="https://github.com/melonjs/melonJS/raw/master/media/icons/texturepacker.svg" loading="lazy" /><span>TexturePacker</span></a></li><li><a href="https://github.com/odrick/free-tex-packer"><img alt="" src="https://user-images.githubusercontent.com/4033090/136762061-1d3a0dfe-dbe0-4d3d-808d-47a49ecf5309.png" loading="lazy" /><span>Free Texture Packer</span></a></li><li><a href="https://spritesheet.dev"><img alt="" src="/img/icons/spritesheetdev.svg" loading="lazy" /><span>SpriteSheet.dev</span></a></li><li><a href="https://renderhjs.net/shoebox/"><img alt="" src="https://user-images.githubusercontent.com/4033090/136762705-92027d94-d87c-4a95-b051-26647410248d.png" loading="lazy" /><span>ShoeBox</span></a></li><li><a href="https://www.codeandweb.com/spriteilluminator"><img alt="" src="https://github.com/melonjs/melonJS/raw/master/media/icons/spriteilluminator.svg" loading="lazy" /><span>SpriteIlluminator</span></a></li><li><a href="https://www.codeandweb.com/physicseditor"><img alt="" src="https://github.com/melonjs/melonJS/raw/master/media/icons/physicseditor.svg" loading="lazy" /><span>PhysicsEditor</span></a></li><li><a href="https://capacitorjs.com"><img alt="" src="https://github.com/melonjs/melonJS/raw/master/media/icons/capacitor.svg" loading="lazy" /><span>Capacitor</span></a></li><li><a href="https://cordova.apache.org"><img alt="" src="https://user-images.githubusercontent.com/4033090/136763147-6d157ce6-6921-437e-bb8f-0287b86109da.png" loading="lazy" /><span>Cordova</span></a></li><li><a href="https://www.electronjs.org"><img alt="" src="/img/icons/electron.svg" loading="lazy" /><span>Electron</span></a></li></ul>
         </div>
 
         <div>
