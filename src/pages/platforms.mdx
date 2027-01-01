@@ -1,12 +1,12 @@
 ---
 layout: ../layouts/MDLayout.astro
-title: 'Publish HTML5 Games on YouTube Playables, Snapchat, Poki and More | melonJS'
-description: 'Make one HTML5 game with melonJS, a free and open-source game engine, and publish it on YouTube Playables, Snapchat, Poki, CrazyGames, Facebook Instant Games, WeChat, iOS and Android.'
+title: 'Publish HTML5 Games on YouTube Playables, Snapchat, Discord and More | melonJS'
+description: 'Make one HTML5 game with melonJS, a free and open-source game engine, and publish it on YouTube Playables, Snapchat, Discord, Poki, CrazyGames, Facebook Instant Games, WeChat, iOS and Android.'
 ---
 
 # Publish your HTML5 game anywhere
 
-melonJS is a free, open-source HTML5 game engine for 2D and 3D games. A melonJS game is a web page, so the same game can go on your own site, inside the YouTube, Snapchat, Facebook and WeChat apps, on game portals such as Poki and CrazyGames, and in the app stores.
+melonJS is a free, open-source HTML5 game engine for 2D and 3D games. A melonJS game is a web page, so the same game can go on your own site, inside the YouTube, Snapchat, Discord, Facebook and WeChat apps, on game portals such as Poki and CrazyGames, and in the app stores.
 
 Each platform has its own rules for pausing, saving and sound. melonJS hands these over to the platform with the same few calls everywhere (`save.createCloudStorage()`, `device.setFocusEvents()`, `audio.muteAll()`), so little of your game changes from one to the next.
 
@@ -14,6 +14,7 @@ Each platform has its own rules for pausing, saving and sound. melonJS hands the
 | ------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------- |
 | [YouTube Playables](#youtube-playables)           | the YouTube app and youtube.com                  | 30 MB before the game can be played, 250 MB in all |
 | [Snapchat](#snapchat)                             | the Snapchat app                                 | 8 MB                                               |
+| [Discord](#discord)                               | the Discord app, on desktop, mobile and the web  | none of its own: you host the game yourself        |
 | [Poki](#poki)                                     | poki.com                                         | 8 MB recommended                                   |
 | [CrazyGames](#crazygames)                         | crazygames.com and its app                       | 50 MB before the game can be played, 250 MB in all |
 | [Facebook Instant Games](#facebook-instant-games) | the Facebook app, facebook.com/gaming, Messenger | 400 MB                                             |
@@ -33,6 +34,12 @@ melonJS itself takes about 385 KB of that, compressed.
 Snapchat plays web games in its app as [Web Lenses](https://developers.snap.com/web-lenses/), which are in beta. The game is one zip that never uses the network, with leaderboards, vibration and saves from Snapchat. A small melonJS game takes less than 400 KB of the 8 MB, and sound effects made in code with `audio.tone()` and `audio.noise()` take none. The guide was checked in a browser under Snapchat's rules, not yet inside Snapchat.
 
 [How to make a Snapchat game with melonJS](https://github.com/melonjs/melonJS/wiki/Snapchat)
+
+## Discord
+
+Discord plays web games in its app as [Activities](https://docs.discord.com/developers/activities/overview): friends open a game together from a voice or text channel. You host the game, and Discord's [Embedded App SDK](https://docs.discord.com/developers/developer-tools/embedded-app-sdk) connects the two, with an invite window, shared links and purchases. Playing together needs a server of your own.
+
+[How to make a Discord game with melonJS](https://github.com/melonjs/melonJS/wiki/Discord)
 
 ## Poki
 
